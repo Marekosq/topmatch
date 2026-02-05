@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI w rekrutacji IT - praktyczny przewodnik 2026 - TopMatch Blog</title>
+  <meta name="description" content="Kompleksowy przewodnik po narzędziach AI dla rekruterów IT. Dowiedz się, które rozwiązania są warte uwagi i jak je wdrożyć.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' rx='20' width='100' height='100'/><path d='M30 55 L45 70 L70 35' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-bg: linear-gradient(180deg, #fafbff 0%, #f0f4ff 50%, #e8f0fe 100%);
+      --accent: #6366f1;
+      --text-primary: #1e1b4b;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --border: rgba(99, 102, 241, 0.1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--gradient-bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--text-primary);
+      color: var(--white);
+      padding: 20px;
+      z-index: 1000;
+      display: none;
+    }
+    .cookie-banner.show { display: block; }
+    .cookie-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cookie-text { flex: 1; font-size: 14px; }
+    .cookie-text a { color: var(--accent); }
+    .cookie-buttons { display: flex; gap: 12px; }
+    .cookie-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cookie-btn.accept { background: var(--accent); color: var(--white); }
+    .cookie-btn.accept:hover { background: #4f46e5; }
+    .cookie-btn.settings { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+    .cookie-btn.settings:hover { border-color: var(--white); }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .btn-small {
+      padding: 10px 20px;
+      background: var(--gradient-1);
+      color: var(--white);
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .article-header {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-category {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .article-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .featured-image {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 40px 0;
+    }
+    .article-content {
+      padding-bottom: 60px;
+    }
+    .article-content h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      margin: 40px 0 20px;
+      color: var(--text-primary);
+    }
+    .article-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 32px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-content p {
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+      font-size: 17px;
+    }
+    .article-content ul, .article-content ol {
+      margin: 0 0 20px 24px;
+      color: var(--text-secondary);
+    }
+    .article-content li {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+    .article-content strong { color: var(--text-primary); }
+    blockquote {
+      background: rgba(99, 102, 241, 0.05);
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+    .highlight-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    .highlight-box h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 15px;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th {
+      background: rgba(99, 102, 241, 0.05);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .comparison-table td { color: var(--text-secondary); }
+    .cta-box {
+      background: var(--gradient-1);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin: 40px 0;
+      color: var(--white);
+    }
+    .cta-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+    .cta-box p { color: rgba(255,255,255,0.9); margin-bottom: 20px; }
+    .cta-box .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--white);
+      color: var(--accent);
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .cta-box .btn:hover { transform: translateY(-2px); }
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+    .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 16px; flex-wrap: wrap; }
+    .footer-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+    .copyright { font-size: 14px; color: var(--text-muted); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .cookie-content { flex-direction: column; text-align: center; }
+      .article-header { padding: 40px 0 20px; }
+      .comparison-table { font-size: 13px; }
+      .comparison-table th, .comparison-table td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cookie Banner -->
+  <div class="cookie-banner show" id="cookieBanner">
+    <div class="cookie-content">
+      <p class="cookie-text">
+        Ta strona wykorzystuje pliki cookies w celu zapewnienia najlepszej jakości usług.
+        Korzystając z serwisu, zgadzasz się na ich użycie zgodnie z naszą
+        <a href="../polityka-prywatnosci.html">Polityką Prywatności</a> i <a href="../regulamin.html">Regulaminem</a>.
+      </p>
+      <div class="cookie-buttons">
+        <button class="cookie-btn settings" onclick="closeCookieBanner()">Ustawienia</button>
+        <button class="cookie-btn accept" onclick="acceptCookies()">Akceptuję</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <a href="../index.html" class="logo">TopMatch</a>
+      <nav class="nav-links">
+        <a href="../index.html">Strona główna</a>
+        <a href="../index.html#pricing">Cennik</a>
+        <a href="../index.html" class="btn-small">Wypróbuj za darmo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article -->
+  <article>
+    <div class="container">
+      <div class="article-header">
+        <div class="article-meta">
+          <span class="article-category">Technologia</span>
+          <span>5 lutego 2026</span>
+          <span>12 min czytania</span>
+        </div>
+        <h1>AI w rekrutacji IT - praktyczny przewodnik 2026</h1>
+        <p class="article-subtitle">Kompleksowy przegląd narzędzi AI dla rekruterów. Co działa, co nie, i jak wybrać rozwiązanie dla siebie.</p>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop"
+        alt="Sztuczna inteligencja w rekrutacji"
+        class="featured-image"
+      >
+
+      <div class="article-content">
+        <p>Jeszcze dwa lata temu "AI w rekrutacji" brzmiało jak science fiction. Dziś, w 2026 roku, to standard. <strong>ChatGPT ma ponad 300 milionów użytkowników</strong>, a rekruterzy którzy nie korzystają z AI, zostają w tyle.</p>
+
+        <p>Ale tutaj pojawia się problem: rynek jest zalany narzędziami AI. Każde obiecuje rewolucję. Każde jest "najlepsze". Jak wybrać to, które faktycznie pomoże, a nie tylko wygląda ładnie na demo?</p>
+
+        <p>Ten przewodnik to praktyczne spojrzenie na AI w rekrutacji IT. Bez marketingowego bullshitu. Bazuję na doświadczeniu 9 lat w branży i setkach rozmów z rekruterami.</p>
+
+        <h2>Co AI może (i czego nie może) zrobić w rekrutacji</h2>
+
+        <h3>AI MOŻE:</h3>
+
+        <ul>
+          <li><strong>Przeglądać CV szybciej niż człowiek</strong> - setki dokumentów w minuty zamiast godzin</li>
+          <li><strong>Wyciągać strukturyzowane dane</strong> - doświadczenie, technologie, wykształcenie</li>
+          <li><strong>Oceniać dopasowanie do stanowiska</strong> - porównywać wymagania z profilem kandydata</li>
+          <li><strong>Generować pytania do rozmowy</strong> - na podstawie braków w CV</li>
+          <li><strong>Analizować transkrypcje rozmów</strong> - podsumowywać kluczowe informacje</li>
+          <li><strong>Pisać opisy stanowisk</strong> - na podstawie promptu</li>
+          <li><strong>Personalizować wiadomości do kandydatów</strong> - na skalę</li>
+        </ul>
+
+        <h3>AI NIE MOŻE:</h3>
+
+        <ul>
+          <li><strong>Ocenić "culture fit"</strong> - to wymaga ludzkiej intuicji i rozmowy</li>
+          <li><strong>Zrozumieć kontekstu</strong> - dlaczego ktoś zmienił pracę, jakie ma motywacje</li>
+          <li><strong>Budować relacji</strong> - kandydaci chcą rozmawiać z człowiekiem</li>
+          <li><strong>Negocjować</strong> - oferty, warunki, oczekiwania</li>
+          <li><strong>Podejmować ostatecznych decyzji</strong> - to zawsze powinien robić człowiek</li>
+        </ul>
+
+        <blockquote>
+          Klucz do sukcesu: AI jako <strong>asystent</strong>, nie jako <strong>zamiennik</strong>. AI filtruje i przygotowuje, Ty podejmujesz decyzje.
+        </blockquote>
+
+        <h2>Kategorie narzędzi AI dla rekruterów</h2>
+
+        <h3>1. Kompleksowe ATS z AI</h3>
+
+        <p>To pełne systemy do zarządzania rekrutacją z wbudowanymi funkcjami AI. Przykłady: Manatal, Workable, Recruitee.</p>
+
+        <p><strong>Dla kogo:</strong> Firmy budujące proces rekrutacji od zera lub chcące zmienić obecny ATS.</p>
+
+        <p><strong>Zalety:</strong> Wszystko w jednym miejscu, AI zintegrowane z workflow.</p>
+
+        <p><strong>Wady:</strong> Wymaga migracji całego procesu, często droższe, długie wdrożenie.</p>
+
+        <h3>2. Standalone AI screening</h3>
+
+        <p>Narzędzia działające <strong>obok</strong> Twojego obecnego ATS. Wrzucasz CV, dostajesz analizę. Przykłady: TopMatch, CVViZ, Brainner.</p>
+
+        <p><strong>Dla kogo:</strong> Rekruterzy którzy mają już swój system i chcą dodać AI bez zmiany procesu.</p>
+
+        <p><strong>Zalety:</strong> Szybkie wdrożenie (zero integracji), niższy koszt, elastyczność.</p>
+
+        <p><strong>Wady:</strong> Dodatkowe narzędzie w workflow, ręczne przenoszenie danych.</p>
+
+        <h3>3. AI sourcing</h3>
+
+        <p>Narzędzia do automatycznego wyszukiwania kandydatów. Przykłady: HireEZ, SeekOut, Entelo.</p>
+
+        <p><strong>Dla kogo:</strong> Rekruterzy fokusujący się na pasywnych kandydatach.</p>
+
+        <p><strong>Zalety:</strong> Oszczędność czasu na sourcing, dostęp do ukrytych kandydatów.</p>
+
+        <p><strong>Wady:</strong> Drogie, jakość zależy od bazy danych.</p>
+
+        <h3>4. AI do komunikacji</h3>
+
+        <p>Chatboty, automatyczne odpowiedzi, personalizacja wiadomości. Przykłady: Paradox (Olivia), XOR, Phenom.</p>
+
+        <p><strong>Dla kogo:</strong> Firmy z dużym volumem aplikacji.</p>
+
+        <p><strong>Zalety:</strong> Automatyzacja odpowiedzi 24/7, lepsza candidate experience.</p>
+
+        <p><strong>Wady:</strong> Kandydaci często wolą rozmawiać z człowiekiem.</p>
+
+        <h2>Jak wybrać narzędzie AI?</h2>
+
+        <p>Przed zakupem zadaj sobie te pytania:</p>
+
+        <div class="highlight-box">
+          <h4>Checklist wyboru narzędzia AI</h4>
+          <ol>
+            <li><strong>Jaki problem chcę rozwiązać?</strong> (screening, sourcing, komunikacja?)</li>
+            <li><strong>Czy muszę zmieniać obecny proces?</strong> (integracja vs standalone)</li>
+            <li><strong>Jaki mam budżet?</strong> (miesięczny, per-CV, per-user?)</li>
+            <li><strong>Czy jest free trial?</strong> (bez podawania karty!)</li>
+            <li><strong>Czy działa po polsku?</strong> (ważne dla lokalnych projektów)</li>
+            <li><strong>Jak szybkie jest wdrożenie?</strong> (natychmiast vs tygodnie)</li>
+          </ol>
+        </div>
+
+        <h2>Porównanie popularnych rozwiązań (2026)</h2>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Narzędzie</th>
+              <th>Kategoria</th>
+              <th>Cena (PLN/mies)</th>
+              <th>Dla kogo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Manatal</td>
+              <td>ATS + AI</td>
+              <td>od 60</td>
+              <td>Małe zespoły, nowy ATS</td>
+            </tr>
+            <tr>
+              <td>Workable</td>
+              <td>ATS + AI</td>
+              <td>od 500</td>
+              <td>Średnie firmy</td>
+            </tr>
+            <tr>
+              <td>TopMatch</td>
+              <td>Standalone screening</td>
+              <td>249</td>
+              <td>Rekruterzy z własnym ATS</td>
+            </tr>
+            <tr>
+              <td>CVViZ</td>
+              <td>Standalone screening</td>
+              <td>200-280</td>
+              <td>Duże volumeny CV</td>
+            </tr>
+            <tr>
+              <td>HireEZ</td>
+              <td>AI sourcing</td>
+              <td>od 800</td>
+              <td>Pasywni kandydaci</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Najczęstsze obawy (i odpowiedzi)</h2>
+
+        <h3>"AI się myli, nie zrozumie niuansów"</h3>
+
+        <p>Tak, AI nie jest idealne. Ale Twoja rola się nie zmienia - AI <strong>filtruje</strong>, Ty <strong>decydujesz</strong>. Traktuj AI jak asystenta który robi pierwszą selekcję. Ostateczna ocena zawsze należy do Ciebie.</p>
+
+        <h3>"Kandydaci mogą oszukać AI"</h3>
+
+        <p>Teoretycznie tak - "keyword stuffing" w CV. Ale dobre narzędzia AI analizują kontekst, nie tylko słowa kluczowe. Poza tym, jeśli ktoś oszuka AI, zostanie zweryfikowany na rozmowie.</p>
+
+        <h3>"To za drogie"</h3>
+
+        <p>Policz ile kosztuje Twoja godzina pracy. Jeśli oszczędzasz 5h tygodniowo @ 100 PLN/h = 2000 PLN miesięcznie. Narzędzie za 250 PLN zwraca się 8x.</p>
+
+        <h3>"Nie mam czasu się uczyć"</h3>
+
+        <p>Dobre narzędzia wymagają minimum nauki. Jeśli potrzebujesz szkolenia żeby wkleić CV i kliknąć "Analizuj" - to złe narzędzie.</p>
+
+        <h2>Jak zacząć z AI w rekrutacji?</h2>
+
+        <p>Moja rekomendacja - małe kroki:</p>
+
+        <ol>
+          <li><strong>Tydzień 1:</strong> Wybierz jedno narzędzie z free trial. Przetestuj na prawdziwym projekcie.</li>
+          <li><strong>Tydzień 2:</strong> Porównaj wyniki AI z Twoją oceną. Gdzie się zgadzacie? Gdzie nie?</li>
+          <li><strong>Tydzień 3:</strong> Jeśli oszczędzasz czas - kontynuuj. Jeśli nie - testuj kolejne narzędzie.</li>
+          <li><strong>Tydzień 4:</strong> Podejmij decyzję: kupuję / szukam dalej / wracam do manuala.</li>
+        </ol>
+
+        <div class="cta-box">
+          <h3>Chcesz zobaczyć jak AI screening działa w praktyce?</h3>
+          <p>TopMatch daje Ci ranking CV + pytania do rozmowy. Bez integracji, bez szkolenia. Wypróbuj za darmo.</p>
+          <a href="../index.html#pricing" class="btn">Wypróbuj TopMatch za darmo</a>
+        </div>
+
+        <h2>Podsumowanie</h2>
+
+        <p>AI w rekrutacji to nie przyszłość - to teraźniejszość. Ale nie chodzi o to, żeby mieć "jakieś AI". Chodzi o to, żeby mieć <strong>właściwe AI</strong> dla Twojego procesu.</p>
+
+        <p>Kluczowe pytania:</p>
+
+        <ul>
+          <li>Jaki problem rozwiązujesz?</li>
+          <li>Czy narzędzie pasuje do Twojego workflow?</li>
+          <li>Czy ROI się zgadza?</li>
+        </ul>
+
+        <p>Zacznij od free triala. Przetestuj na prawdziwym projekcie. I podejmij decyzję bazując na danych, nie na marketingu.</p>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">Strona główna</a>
+        <a href="../polityka-prywatnosci.html">Polityka prywatności</a>
+        <a href="../regulamin.html">Regulamin</a>
+        <a href="mailto:kontakt@topmatch.pl">Kontakt</a>
+      </div>
+      <p class="copyright">© 2026 TopMatch. Wszystkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <script>
+    function acceptCookies() {
+      localStorage.setItem('cookiesAccepted', 'true');
+      document.getElementById('cookieBanner').classList.remove('show');
+    }
+    function closeCookieBanner() {
+      document.getElementById('cookieBanner').classList.remove('show');
+    }
+    if (localStorage.getItem('cookiesAccepted') === 'true') {
+      document.getElementById('cookieBanner').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

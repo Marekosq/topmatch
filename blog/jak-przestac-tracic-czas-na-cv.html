@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jak przestać tracić 5h tygodniowo na przeglądanie CV - TopMatch Blog</title>
+  <meta name="description" content="Praktyczne wskazówki dla rekruterów IT, jak zoptymalizować proces przeglądania CV i oszczędzić 5-10 godzin tygodniowo.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' rx='20' width='100' height='100'/><path d='M30 55 L45 70 L70 35' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-bg: linear-gradient(180deg, #fafbff 0%, #f0f4ff 50%, #e8f0fe 100%);
+      --accent: #6366f1;
+      --text-primary: #1e1b4b;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --border: rgba(99, 102, 241, 0.1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--gradient-bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--text-primary);
+      color: var(--white);
+      padding: 20px;
+      z-index: 1000;
+      display: none;
+    }
+    .cookie-banner.show { display: block; }
+    .cookie-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cookie-text { flex: 1; font-size: 14px; }
+    .cookie-text a { color: var(--accent); }
+    .cookie-buttons { display: flex; gap: 12px; }
+    .cookie-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cookie-btn.accept { background: var(--accent); color: var(--white); }
+    .cookie-btn.accept:hover { background: #4f46e5; }
+    .cookie-btn.settings { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+    .cookie-btn.settings:hover { border-color: var(--white); }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .btn-small {
+      padding: 10px 20px;
+      background: var(--gradient-1);
+      color: var(--white);
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Article */
+    .article-header {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-category {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .article-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .featured-image {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 40px 0;
+    }
+    .article-content {
+      padding-bottom: 60px;
+    }
+    .article-content h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      margin: 40px 0 20px;
+      color: var(--text-primary);
+    }
+    .article-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 32px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-content p {
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+      font-size: 17px;
+    }
+    .article-content ul, .article-content ol {
+      margin: 0 0 20px 24px;
+      color: var(--text-secondary);
+    }
+    .article-content li {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+    .article-content strong { color: var(--text-primary); }
+    blockquote {
+      background: rgba(99, 102, 241, 0.05);
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+    .highlight-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    .highlight-box h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: var(--gradient-1);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin: 40px 0;
+      color: var(--white);
+    }
+    .cta-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+    .cta-box p { color: rgba(255,255,255,0.9); margin-bottom: 20px; }
+    .cta-box .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--white);
+      color: var(--accent);
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .cta-box .btn:hover { transform: translateY(-2px); }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+    .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 16px; flex-wrap: wrap; }
+    .footer-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+    .copyright { font-size: 14px; color: var(--text-muted); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .cookie-content { flex-direction: column; text-align: center; }
+      .article-header { padding: 40px 0 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cookie Banner -->
+  <div class="cookie-banner show" id="cookieBanner">
+    <div class="cookie-content">
+      <p class="cookie-text">
+        Ta strona wykorzystuje pliki cookies w celu zapewnienia najlepszej jakości usług.
+        Korzystając z serwisu, zgadzasz się na ich użycie zgodnie z naszą
+        <a href="../polityka-prywatnosci.html">Polityką Prywatności</a> i <a href="../regulamin.html">Regulaminem</a>.
+      </p>
+      <div class="cookie-buttons">
+        <button class="cookie-btn settings" onclick="closeCookieBanner()">Ustawienia</button>
+        <button class="cookie-btn accept" onclick="acceptCookies()">Akceptuję</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <a href="../index.html" class="logo">TopMatch</a>
+      <nav class="nav-links">
+        <a href="../index.html">Strona główna</a>
+        <a href="../index.html#pricing">Cennik</a>
+        <a href="../index.html" class="btn-small">Wypróbuj za darmo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article -->
+  <article>
+    <div class="container">
+      <div class="article-header">
+        <div class="article-meta">
+          <span class="article-category">Produktywność</span>
+          <span>5 lutego 2026</span>
+          <span>8 min czytania</span>
+        </div>
+        <h1>Jak przestać tracić 5h tygodniowo na przeglądanie CV</h1>
+        <p class="article-subtitle">Praktyczne wskazówki dla rekruterów IT, jak zoptymalizować proces screeningu i odzyskać czas na rzeczy, które naprawdę wymagają Twojej uwagi.</p>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&h=600&fit=crop"
+        alt="Rekruter przeglądający CV"
+        class="featured-image"
+      >
+
+      <div class="article-content">
+        <p>Jeśli jesteś rekruterem IT, prawdopodobnie znasz ten scenariusz: <strong>50-100 CV dziennie</strong>, z czego większość to kompletne pudła. Spędzasz godziny na przeglądaniu aplikacji, które na pierwszy rzut oka nie pasują do stanowiska. A potem i tak musisz zadzwonić do kilku "średniaków", bo klient czeka.</p>
+
+        <p>Według badań, rekruterzy tracą średnio <strong>5-10 godzin tygodniowo</strong> na ręczne przeglądanie CV. To 20-40 godzin miesięcznie. Czas, który mógłbyś przeznaczyć na budowanie relacji z kandydatami, negocjacje z klientami, czy po prostu - wyjście z biura przed 18:00.</p>
+
+        <h2>Dlaczego ręczny screening CV jest nieefektywny?</h2>
+
+        <p>Problem nie polega na tym, że jesteś wolny. Problem tkwi w samym procesie:</p>
+
+        <ul>
+          <li><strong>Brak standaryzacji</strong> - każde CV wygląda inaczej, informacje są rozsiane po całym dokumencie</li>
+          <li><strong>Zmęczenie poznawcze</strong> - po 30. CV Twoja koncentracja spada, a z nią jakość oceny</li>
+          <li><strong>Presja czasu</strong> - klient chce kandydatów "na wczoraj", więc przeglądasz szybko i powierzchownie</li>
+          <li><strong>Brak obiektywnych kryteriów</strong> - "intuicja rekruterska" to w praktyce często bias</li>
+        </ul>
+
+        <blockquote>
+          "Mam 50 CV z czego 30 jest bez sensu, a muszę przejrzeć każde... wolałbym zobaczyć tylko te 10 co najlepiej pasuje, a resztę mieć od razu odrzucone."
+          <br><br>— Typowy rekruter IT
+        </blockquote>
+
+        <h2>5 strategii na szybszy screening CV</h2>
+
+        <h3>1. Stwórz checklistę "knockout criteria"</h3>
+
+        <p>Zanim zaczniesz przeglądać CV, zdefiniuj 3-5 kryteriów, które <strong>muszą</strong> być spełnione. Brak któregokolwiek = automatyczne odrzucenie. Dla developera Java mogą to być:</p>
+
+        <ul>
+          <li>Min. 3 lata doświadczenia komercyjnego</li>
+          <li>Znajomość Spring Boot</li>
+          <li>Doświadczenie z bazami danych</li>
+        </ul>
+
+        <p>Przeglądasz CV tylko pod kątem tych kryteriów. Nie czytasz całego dokumentu - szukasz konkretnych słów kluczowych.</p>
+
+        <h3>2. Używaj techniki "6 sekund"</h3>
+
+        <p>Badania eye-tracking pokazują, że rekruterzy spędzają średnio 6-7 sekund na pierwszą ocenę CV. Wykorzystaj to świadomie:</p>
+
+        <ul>
+          <li><strong>Sekundy 1-2:</strong> Aktualne stanowisko i firma</li>
+          <li><strong>Sekundy 3-4:</strong> Technologie i umiejętności</li>
+          <li><strong>Sekundy 5-6:</strong> Wykształcenie i certyfikaty</li>
+        </ul>
+
+        <p>Jeśli w te 6 sekund nie zobaczysz "knockout criteria" - następne CV.</p>
+
+        <h3>3. Grupuj CV zamiast oceniać pojedynczo</h3>
+
+        <p>Zamiast oceniać każde CV osobno, podziel je na 3 grupy:</p>
+
+        <div class="highlight-box">
+          <h4>System trzech stosów</h4>
+          <ul>
+            <li><strong>Stos A (TAK):</strong> Spełnia wszystkie kryteria, dzwonię dziś</li>
+            <li><strong>Stos B (MOŻE):</strong> Spełnia większość, wrócę jeśli stos A nie wystarczy</li>
+            <li><strong>Stos C (NIE):</strong> Nie spełnia knockout criteria</li>
+          </ul>
+        </div>
+
+        <p>Dzięki temu nie tracisz czasu na zastanawianie się "czy ten kandydat jest dobry". Albo jest w A, albo w C. Stos B to bufor bezpieczeństwa.</p>
+
+        <h3>4. Przygotuj pytania PRZED rozmową</h3>
+
+        <p>Największą stratą czasu nie jest samo przeglądanie CV, ale <strong>rozmowy z nieodpowiednimi kandydatami</strong>. Dlatego zanim zadzwonisz, przygotuj 2-3 pytania weryfikujące na podstawie braków w CV:</p>
+
+        <ul>
+          <li>Brak informacji o skali projektu → "Ile osób było w zespole?"</li>
+          <li>Niejasny stack technologiczny → "Jaką wersję Spring Boot używaliście?"</li>
+          <li>Przerwa w zatrudnieniu → "Co robiłeś w tym okresie?"</li>
+        </ul>
+
+        <p>Te pytania pozwalają w 2 minuty zweryfikować, czy warto kontynuować rozmowę.</p>
+
+        <h3>5. Zautomatyzuj to, co można zautomatyzować</h3>
+
+        <p>W 2026 roku ręczne przeglądanie każdego CV to jak ręczne kopiowanie plików zamiast użycia "Ctrl+C". Technologia istnieje - pytanie czy jej używasz.</p>
+
+        <p>Narzędzia AI do screeningu CV mogą:</p>
+
+        <ul>
+          <li>Automatycznie oceniać dopasowanie do stanowiska (% match)</li>
+          <li>Wyciągać kluczowe informacje z CV</li>
+          <li>Generować pytania do rozmowy na podstawie braków</li>
+          <li>Rankingować kandydatów od najlepszego do najsłabszego</li>
+        </ul>
+
+        <h2>Ile naprawdę możesz zaoszczędzić?</h2>
+
+        <p>Policzmy:</p>
+
+        <ul>
+          <li>Średni czas na ręczne przejrzenie 1 CV: <strong>3-5 minut</strong></li>
+          <li>CV dziennie: <strong>50</strong></li>
+          <li>Czas dzienny: <strong>2.5-4 godziny</strong></li>
+          <li>Czas tygodniowy: <strong>12-20 godzin</strong></li>
+        </ul>
+
+        <p>Z automatycznym pre-screeningiem:</p>
+
+        <ul>
+          <li>AI przegląda 50 CV: <strong>2 minuty</strong></li>
+          <li>Ty przeglądasz TOP 10: <strong>30-50 minut</strong></li>
+          <li>Czas dzienny: <strong>~1 godzina</strong></li>
+          <li>Czas tygodniowy: <strong>~5 godzin</strong></li>
+        </ul>
+
+        <p><strong>Oszczędność: 7-15 godzin tygodniowo.</strong></p>
+
+        <h2>Co zrobić z odzyskanym czasem?</h2>
+
+        <p>Te 5-10 godzin tygodniowo to nie tylko "wolne". To czas, który możesz przeznaczyć na:</p>
+
+        <ul>
+          <li><strong>Więcej rozmów z TOP kandydatami</strong> - głębsze relacje, lepsze dopasowanie</li>
+          <li><strong>Budowanie pipeline'u</strong> - sourcing pasywnych kandydatów</li>
+          <li><strong>Networking z klientami</strong> - więcej projektów</li>
+          <li><strong>Rozwój osobisty</strong> - szkolenia, certyfikaty</li>
+          <li><strong>Życie prywatne</strong> - wyjście z biura o 17:00</li>
+        </ul>
+
+        <div class="cta-box">
+          <h3>Chcesz zobaczyć jak to działa w praktyce?</h3>
+          <p>TopMatch automatycznie rankinguje CV i generuje pytania do rozmowy. Wypróbuj za darmo.</p>
+          <a href="../index.html#pricing" class="btn">Wypróbuj TopMatch za darmo</a>
+        </div>
+
+        <h2>Podsumowanie</h2>
+
+        <p>Ręczne przeglądanie setek CV to relikt przeszłości. W 2026 roku masz do dyspozycji narzędzia, które robią to szybciej i często dokładniej. Twoja rola jako rekrutera to nie "czytanie CV" - to <strong>budowanie relacji i podejmowanie decyzji</strong>.</p>
+
+        <p>Zacznij od prostych zmian: checklist knockout criteria, technika 6 sekund, system trzech stosów. A jeśli chcesz pójść o krok dalej - sprawdź jak AI może Ci pomóc.</p>
+
+        <p>Bo Twój czas jest zbyt cenny, żeby marnować go na CV które i tak nie pasują.</p>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">Strona główna</a>
+        <a href="../polityka-prywatnosci.html">Polityka prywatności</a>
+        <a href="../regulamin.html">Regulamin</a>
+        <a href="mailto:kontakt@topmatch.pl">Kontakt</a>
+      </div>
+      <p class="copyright">© 2026 TopMatch. Wszystkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <script>
+    function acceptCookies() {
+      localStorage.setItem('cookiesAccepted', 'true');
+      document.getElementById('cookieBanner').classList.remove('show');
+    }
+    function closeCookieBanner() {
+      document.getElementById('cookieBanner').classList.remove('show');
+    }
+    // Check if already accepted
+    if (localStorage.getItem('cookiesAccepted') === 'true') {
+      document.getElementById('cookieBanner').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
